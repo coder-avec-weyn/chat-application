@@ -103,7 +103,7 @@ import { Label } from "./ui/label";
 import { Switch } from "./ui/switch";
 import { Progress } from "./ui/progress";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import { toast } from "./ui/use-toast";
+import { useToast } from "./ui/use-toast";
 
 interface User {
   id: string;
@@ -173,6 +173,7 @@ interface ChatInterfaceProps {
 }
 
 export default function ChatInterface({ user }: ChatInterfaceProps) {
+  const { toast } = useToast();
   const [rooms, setRooms] = useState<ChatRoom[]>([]);
   const [activeRoom, setActiveRoom] = useState<ChatRoom | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -276,11 +277,11 @@ export default function ChatInterface({ user }: ChatInterfaceProps) {
   const [messageReadTime, setMessageReadTime] = useState<{[key: string]: number}>({});
   const [chatStatistics, setChatStatistics] = useState<{[key: string]: any}>({});
   const [messageCategories, setMessageCategories] = useState<{[key: string]: string}>({});
-  const [userPreferences, setUserPreferences] = useState<{[key: string]: any}>({});
+  const [userPreferences2, setUserPreferences2] = useState<{[key: string]: any}>({});
   const [messageQueue, setMessageQueue] = useState<Message[]>([]);
   const [chatBots, setChatBots] = useState<{[key: string]: any}>({});
   const [messageInsights, setMessageInsights] = useState<{[key: string]: any}>({});
-  const [userActivity, setUserActivity] = useState<{[key: string]: string}>({});
+  const [userActivity2, setUserActivity2] = useState<{[key: string]: string}>({});
   const [messageNotifications, setMessageNotifications] = useState<{[key: string]: boolean}>({});
   const [chatIntegrations, setChatIntegrations] = useState<{[key: string]: any}>({});
   const [messageWorkflows, setMessageWorkflows] = useState<{[key: string]: any}>({});
@@ -1616,7 +1617,7 @@ export default function ChatInterface({ user }: ChatInterfaceProps) {
   
   // Feature 12: Advanced User Preferences
   const updateUserPreference = async (key: string, value: any) => {
-    setUserPreferences(prev => ({ ...prev, [key]: value }));
+    setUserPreferences2(prev => ({ ...prev, [key]: value }));
     await supabase
       .from('user_preferences')
       .upsert({ user_id: user.id, [key]: value });
@@ -1652,7 +1653,7 @@ export default function ChatInterface({ user }: ChatInterfaceProps) {
   
   // Feature 16: Enhanced User Activity Tracking
   const trackUserActivity = (activity: string) => {
-    setUserActivity(prev => ({ ...prev, [user.id]: activity }));
+    setUserActivity2(prev => ({ ...prev, [user.id]: activity }));
     if (socket) {
       socket.emit('activity-update', { userId: user.id, activity, timestamp: Date.now() });
     }
